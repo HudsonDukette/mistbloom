@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mistbloom — a calm moonlit garden game</title>
+<meta name="description" content="Mistbloom is a calm moonlit garden game. Drift your cloud through floating motes, fill the dew jar and watch flowers bloom.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage" class="is-title">
+  <canvas id="game" width="1280" height="720" aria-label="Moonlit garden scene with floating mist motes and a cloud"></canvas>
+
+  <div id="hud" aria-label="Game status">
+    <div class="hud-group hud-left">
+      <div class="brand">Mistbloom</div>
+      <div class="chip"><span id="seasonNum">Season 1</span><span class="dot" aria-hidden="true"></span><span id="seasonName">Moonmint</span></div>
+    </div>
+    <div class="hud-group hud-center">
+      <div class="jar">
+        <div class="jar-label"><span>Dew</span><span id="dewText">0 / 6</span></div>
+        <div class="jar-track" id="jarTrack" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="Dew jar">
+          <div class="jar-fill" id="jarFill"></div>
+          <div class="jar-gloss" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hud-group hud-right">
+      <div class="stat"><span class="stat-k">Score</span><span class="stat-v" id="scoreVal">0</span></div>
+      <div class="stat stat-best"><span class="stat-k">Best</span><span class="stat-v" id="bestVal">0</span></div>
+      <div class="stat stat-garden"><span class="stat-k">Garden</span><span class="stat-v" id="bloomVal">0 / 12</span></div>
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Mute sound" aria-pressed="false" title="Sound (M)">♪</button>
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (Esc)">❚❚</button>
+    </div>
+  </div>
+
+  <div id="flowBadge" class="flow-badge" aria-hidden="true">Flow ×2</div>
+  <div id="banner" class="banner" aria-live="polite"></div>
+
+  <div id="titleScreen" class="overlay">
+    <div class="card title-card">
+      <div class="kicker">A calm moonlit garden game</div>
+      <h1 class="logo">Mistbloom</h1>
+      <p class="tagline">Gather the moonmist. Grow the night garden.</p>
+      <ul class="how">
+        <li><span class="ico" aria-hidden="true">✦</span><span>Drift your little cloud through floating motes. They lean in and follow you.</span></li>
+        <li><span class="ico" aria-hidden="true">◈</span><span>Fill the dew jar and a flower blooms in the garden below.</span></li>
+        <li><span class="ico" aria-hidden="true">✿</span><span>Grow all 12 flowers to finish a season. Each new season opens a fresh palette and a bigger jar.</span></li>
+      </ul>
+      <div class="controls-hint"><kbd>Mouse</kbd> or <kbd>touch</kbd> to drift · <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> or <kbd>WASD</kbd> to steer</div>
+      <button id="startBtn" class="primary" type="button">Begin the garden</button>
+      <div class="best-line" id="titleBest">Your first bloom is a few seconds away.</div>
+    </div>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden" aria-hidden="true">
+    <div class="card pause-card">
+      <div class="kicker">Resting in the mist</div>
+      <h2>Paused</h2>
+      <p id="pauseSummary" class="tagline">Season 1 · 0 of 12 blooms</p>
+      <div class="row">
+        <button id="resumeBtn" class="primary" type="button">Keep blooming</button>
+        <button id="restartBtn" class="secondary" type="button">New garden</button>
+      </div>
+      <p class="tiny">Esc or P to resume · M toggles sound</p>
+    </div>
+  </div>
+</div>
+<script src="js/game.js"></script>
+</body>
+</html>
