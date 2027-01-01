@@ -1,0 +1,13 @@
+{
+  "name": "mistbloom-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless Chromium tests for Mistbloom (Playwright)",
+  "type": "module",
+  "scripts": {
+    "test": "node mistbloom.spec.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
