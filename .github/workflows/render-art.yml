@@ -11,6 +11,8 @@ on:
       - 'cover.png'
       - 'screenshots/**'
       - 'mistbloom-itch.zip'
+      - 'ci-test-report.json'
+      - 'ci-test-tail.txt'
   workflow_dispatch:
 
 permissions:
@@ -39,7 +41,22 @@ jobs:
       - name: Run the browser test suite (also writes screenshots/01-05.png)
         run: |
           cd tests
-          node mistbloom.spec.mjs
+          set -o pipefail
+          node mistbloom.spec.mjs 2>&1 | tee test.log
+
+      - name: Publish the test report when the suite fails
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f tests/last-run.json ]; then cp tests/last-run.json ci-test-report.json; git add -f ci-test-report.json; fi
+          if [ -f tests/test.log ]; then tail -c 4000 tests/test.log > ci-test-tail.txt; git add -f ci-test-tail.txt; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: ci test report [skip ci]"
+            git fetch origin main
+            git rebase origin/main || true
+            git push origin HEAD:main || true
+          fi
 
       - name: Build the itch zip
         run: |
@@ -59,7 +76,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cover.png screenshots mistbloom-itch.zip
           if ! git diff --cached --quiet; then
-            git commit -m "chore: render cover, screenshots and the itch zip"
+            git commit -m "chore: render cover, screenshots and the itch zip [skip ci]"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
